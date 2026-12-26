@@ -3,21 +3,30 @@ layout: default
 title: enno合同会社
 ---
 
-<img src="/assets/images/enno-logo.png" alt="enno">
+<h1><img src="/assets/images/enno-logo.png" alt="enno合同会社"></h1>
 
 <div class="gallery">
-  <div class="gallery-item">
-    <a href="https://about.36rafts.com" target="_blank">
-      <img src="/assets/images/36rafts.png" alt="36rafts">
-      <div class="overlay"><p class="brand-name">36rafts</p></div>
-    </a>
-  </div>
-  <div class="gallery-item">
-    <a href="https://store.shopping.yahoo.co.jp/fleurdouce/" target="_blank">
-      <img src="/assets/images/fleurdouce.png" alt="fleurdouce">
-      <div class="overlay"><p class="brand-name">fleurdouce</p></div>
-    </a>
-  </div>
+  <a class="gallery-item" href="https://about.36rafts.com" target="_blank" rel="noopener noreferrer">
+    <span class="gallery-image">
+      <img src="/assets/images/36rafts.png" alt="36rafts" width="240" height="240">
+    </span>
+    <span class="gallery-caption">
+      <span class="brand-name">36rafts</span><span class="external-hint" aria-hidden="true">↗</span>
+      <span class="brand-desc">WEBシステム開発・構築・運用</span>
+    </span>
+  </a>
+  <a class="gallery-item" href="https://store.shopping.yahoo.co.jp/fleurdouce/" target="_blank" rel="noopener noreferrer">
+    <span class="gallery-image">
+      <picture>
+        <source srcset="/assets/images/fleurdouce.webp" type="image/webp">
+        <img src="/assets/images/fleurdouce.jpg" alt="fleurdouce" width="800" height="800">
+      </picture>
+    </span>
+    <span class="gallery-caption">
+      <span class="brand-name">fleurdouce</span><span class="external-hint" aria-hidden="true">↗</span>
+      <span class="brand-desc">フラワーアーティスト・ネットショップ</span>
+    </span>
+  </a>
 </div>
 
 ## 会社概要

@@ -39,20 +39,25 @@ ul {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     gap: 40px;
     margin-top: 50px;
 }
 
 .gallery-item {
     width: 45%;
-    overflow: hidden; /* はみ出し防止 */
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
 }
 
-.gallery-item a {
+.gallery-image {
     display: block;
-    position: relative;
-    line-height: 0; /* aタグの余分な高さを消す */
+    width: 100%;
+    line-height: 0;
 }
 
 .gallery-item img {
@@ -61,30 +66,46 @@ ul {
     display: block;
 }
 
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
+.gallery-caption {
+    display: block;
     width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    margin-top: 12px;
     text-align: center;
+    line-height: 1.6;
 }
 
-.overlay .brand-name {
-    font-size: 24px;
+.gallery-caption .brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #434336;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.gallery-caption .external-hint {
+    margin-left: 0.3em;
+    font-size: 0.85em;
     font-weight: 400;
-    letter-spacing: 0.1em;
+    letter-spacing: 0;
+    color: #555;
 }
 
-.gallery-item a:hover .overlay {
-    opacity: 1;
+.gallery-caption .brand-desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #555;
+}
+
+.gallery-item:hover .brand-name,
+.gallery-item:focus-visible .brand-name {
+    color: #2f2f26;
+}
+
+.gallery-item:focus-visible {
+    outline: 2px solid #434336;
+    outline-offset: 6px;
 }
 
 .contact p {
@@ -103,13 +124,14 @@ ul {
 footer {
     margin-top: 80px;
     font-size: 12px;
-    color: #888;
+    color: #555;
 }
 
 .company-info {
     display: grid;
     grid-template-columns: auto 1fr; /* 最初の列はコンテンツの幅、2番目の列は残りの幅 */
-    gap: 5px 10px; /* 行と列の間のスペース */
+    gap: 12px 16px; /* 行と列の間のスペース */
+    line-height: 1.7;
     text-align: left;
     margin: 0;
     padding-left: 0;
@@ -117,7 +139,7 @@ footer {
 }
 
 .company-info dt {
-    font-weight: bold;
+    font-weight: 700;
     text-align: right; /* コロンを右寄せにするため */
 }
 
@@ -128,9 +150,11 @@ footer {
 
 .company-info dd {
     margin: 0; /* デフォルトのddのマージンをリセット */
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
-img[alt="enno"] {
+img[alt="enno合同会社"] {
     width: 150px;
     height: auto; /* アスペクト比を維持 */
 }
@@ -138,15 +162,28 @@ img[alt="enno"] {
 @media (max-width: 768px) {
     .gallery {
         flex-direction: column;
+        align-items: center;
+        gap: 36px;
+    }
+
+    .gallery-item {
+        width: 100%;
+        max-width: 320px;
     }
 
     .company-info {
         grid-template-columns: 1fr;
+        gap: 4px 0;
     }
 
     .company-info dt {
         text-align: left;
-        font-weight: bold;
+        font-weight: 700;
+        margin-top: 12px;
+    }
+
+    .company-info dt:first-child {
+        margin-top: 0;
     }
 
     .company-info dt::after {
@@ -161,7 +198,7 @@ img[alt="enno"] {
         font-size: 28px; /* モバイル表示時のH1サイズを調整 */
     }
 
-    img[alt="enno"] {
+    img[alt="enno合同会社"] {
         width: 100px; /* モバイル表示時の画像ロゴサイズを調整 */
     }
 }
